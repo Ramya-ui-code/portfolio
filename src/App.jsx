@@ -12,7 +12,6 @@ import Glow from './os/Glow.jsx';
 import { byId } from './os/registry.js';
 import { gsap, motion } from './motion.js';
 
-const TOUR_KEY = 'ramyaos-tour-seen';
 
 const useMobile = () => {
   const q = '(max-width: 820px)';
@@ -64,17 +63,13 @@ export default function App() {
     startTour() { setPalette(false); setTour(true); },
   }), []);
 
-  const endTour = useCallback(() => {
-    setTour(false);
-    try { localStorage.setItem(TOUR_KEY, '1'); } catch { /* storage may be unavailable */ }
-  }, []);
+  const endTour = useCallback(() => setTour(false), []);
 
   const onBooted = () => {
     setBooted(true);
     if (!matchMedia('(max-width: 820px)').matches) os.open('about');
-    let seen = false;
-    try { seen = localStorage.getItem(TOUR_KEY) === '1'; } catch { /* ignore */ }
-    if (!seen) setTimeout(() => setTour(true), 900);
+    // the tour starts on every visit
+    setTimeout(() => setTour(true), 900);
   };
 
   // keyboard: Ctrl/Cmd+K palette, Esc closes palette or the front window

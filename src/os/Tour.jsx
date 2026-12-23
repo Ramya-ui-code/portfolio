@@ -5,7 +5,7 @@ const STEPS = [
   { t: 'Welcome to RamyaOS', d: "This is my portfolio, built as a little operating system. Here's a 20-second tour." },
   { t: 'Apps live here', d: 'Every part of my portfolio is an app on this rail — About, Journey, Work, Skills, Resume, Terminal and Contact.', at: '.rail' },
   { t: 'Windows move', d: 'Drag a window by its title bar. Double-click the bar to maximise; the coloured dots close, minimise or maximise.', at: '.win.focused .bar' },
-  { t: 'Search anything', d: 'Press Ctrl K (or ⌘ K) to jump to any app, copy my email, or tidy the desktop. You can replay this tour any time from the Take a tour button.', at: '.tb-search' },
+  { t: 'Search anything', d: 'Press Ctrl K (or ⌘ K) to jump to any app, copy my email, or tidy the desktop.', at: '.tb-search' },
   { t: 'Say hello', d: 'When you are ready, the Contact app has everything you need. Or type "sudo hire-ramya" in the Terminal.', at: '.widgets' },
 ];
 const MOBILE_STEPS = [STEPS[0], { t: 'Tap an app', d: 'Each icon opens part of my portfolio. Tap Done to come back here.', at: '.m-grid' }, STEPS[4]];

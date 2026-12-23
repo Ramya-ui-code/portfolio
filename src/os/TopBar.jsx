@@ -18,10 +18,6 @@ export default function TopBar({ os }) {
       <div className="tb-left">
         <span className="tb-logo" aria-hidden="true"><i /><i /><i /><i /></span>
         <b>Ramya<span className="grad">OS</span></b>
-        <button className="tb-tour" onClick={os.startTour} aria-label="Take the tour">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="m10.5 5.5-1.6 3.4-3.4 1.6 1.6-3.4z" /></svg>
-          <span>Take a tour</span>
-        </button>
       </div>
       <div className="tb-right">
         <span className="tb-status"><span className="pulse" />Open to work</span>

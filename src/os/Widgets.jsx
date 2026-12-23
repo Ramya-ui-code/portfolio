@@ -25,7 +25,6 @@ export default function Widgets({ os }) {
       <div className="widget w-note">
         <b>Hi, I'm Ramya!</b>
         <p>Open an app from the left, drag windows by their title bar, or press <kbd>Ctrl K</kbd> to search. Try the Terminal too.</p>
-        <button className="w-tour" onClick={os.startTour}>Take the tour →</button>
       </div>
     </aside>
   );

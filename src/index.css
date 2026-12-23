@@ -64,16 +64,13 @@ kbd{font:600 12px var(--body);padding:2px 6px;border-radius:6px;border:1px solid
 .tb-logo{display:grid;grid-template-columns:repeat(2,6px);gap:3px}
 .tb-logo i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
 .tb-logo i:nth-child(2){background:var(--pink)}.tb-logo i:nth-child(3){background:var(--sun)}.tb-logo i:nth-child(4){background:var(--lilac)}
-.tb-tour{display:inline-flex;align-items:center;gap:7px;margin-left:6px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.08);color:var(--sun);font:600 13px var(--body);cursor:pointer;transition:background .2s}
-.tb-tour:hover{background:rgba(255,209,102,.18)}
-.tb-tour svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-.w-tour{align-self:flex-start;margin-top:10px;background:#1a1626;color:#ffd166;border:0;border-radius:999px;padding:7px 14px;font:600 13px var(--body);cursor:pointer}
-.w-tour:hover{background:#000}
 .tb-status{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
 .tb-search{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 8px 4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);cursor:pointer}
 .tb-search:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
 .tb-search svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .tb-clock{font-weight:600;font-variant-numeric:tabular-nums}
+/* one clock only: the widget shows it on wide screens, the home screen on phones */
+@media(min-width:1181px),(max-width:820px){.tb-clock{display:none}}
 .desk{position:absolute;top:var(--top);left:0;right:0;bottom:0}
 
 /* rail */
