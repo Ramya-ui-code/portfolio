@@ -18,11 +18,6 @@ export default function TopBar({ os }) {
       <div className="tb-left">
         <span className="tb-logo" aria-hidden="true"><i /><i /><i /><i /></span>
         <b>Ramya<span className="grad">OS</span></b>
-        <nav className="tb-menu" aria-label="Quick open">
-          <button onClick={() => os.open('about')}>About</button>
-          <button onClick={() => os.open('work')}>Work</button>
-          <button onClick={() => os.open('contact')}>Contact</button>
-        </nav>
       </div>
       <div className="tb-right">
         <span className="tb-status"><span className="pulse" />Open to work</span>

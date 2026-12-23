@@ -65,9 +65,6 @@ kbd{font:600 12px var(--body);padding:2px 6px;border-radius:6px;border:1px solid
 .tb-logo{display:grid;grid-template-columns:repeat(2,6px);gap:3px}
 .tb-logo i{width:6px;height:6px;border-radius:50%;background:var(--coral)}
 .tb-logo i:nth-child(2){background:var(--pink)}.tb-logo i:nth-child(3){background:var(--sun)}.tb-logo i:nth-child(4){background:var(--lilac)}
-.tb-menu{display:flex;gap:2px}
-.tb-menu button{background:none;border:0;padding:6px 10px;border-radius:8px;color:var(--mute);cursor:pointer}
-.tb-menu button:hover{background:rgba(255,255,255,.07);color:var(--ink)}
 .tb-status{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
 .tb-search{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 8px 4px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);cursor:pointer}
 .tb-search:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
@@ -282,7 +279,7 @@ kbd{font:600 12px var(--body);padding:2px 6px;border-radius:6px;border:1px solid
 .m-app{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:6px;cursor:pointer;font-size:13.5px;font-weight:600}
 .m-app .app-icon{width:68px;height:68px}
 @media(max-width:820px){
-  .tb-menu,.tb-status,.tb-search span,.tb-search kbd{display:none}
+  .tb-status,.tb-search span,.tb-search kbd{display:none}
   .tb-search{padding:6px 10px}
 }
 
