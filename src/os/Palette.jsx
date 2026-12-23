@@ -1,24 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { APPS } from './registry.js';
-import { icons } from './icons.jsx';
-import { contact } from '../data/content.js';
+import { useApps } from './registry.js';
+import { AppIcon } from './icons.jsx';
+import { useContent } from '../data/store.jsx';
 
 /* Ctrl/Cmd + K launcher: type to filter apps and actions. */
 export default function Palette({ os, onClose }) {
+  const { apps } = useApps();
+  const { contact } = useContent();
   const [q, setQ] = useState('');
   const [i, setI] = useState(0);
   const inRef = useRef(null);
   const [note, setNote] = useState('');
 
   const items = useMemo(() => [
-    ...APPS.map((a) => ({ k: a.id, label: `Open ${a.title}`, sub: a.hint, icon: icons[a.id], run: () => os.open(a.id) })),
+    ...apps.map((a) => ({ k: a.id, label: `Open ${a.title}`, sub: a.hint, icon: <AppIcon app={a} />, run: () => os.open(a.id) })),
     { k: 'copy', label: 'Copy email address', sub: contact.email, run: async () => {
       try { await navigator.clipboard.writeText(contact.email); setNote('Email copied'); } catch { setNote(contact.email); }
       return true;
     } },
     { k: 'tour', label: 'Show the quick tour', sub: 'Four short tips', run: () => os.startTour() },
     { k: 'tidy', label: 'Close all windows', sub: 'Clear the desktop', run: () => os.closeAll() },
-  ], [os]);
+    { k: 'admin', label: 'Open Admin', sub: 'Edit projects, menu, colours and profile', icon: <AppIcon app={{ id: 'admin' }} />, run: () => os.open('admin') },
+  ], [os, apps, contact]);
 
   const list = items.filter((x) => (x.label + ' ' + x.sub).toLowerCase().includes(q.toLowerCase()));
   useEffect(() => { inRef.current?.focus(); }, []);

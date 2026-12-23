@@ -8,7 +8,13 @@ const BLOBS = [
   { cls: 'g-magenta', lag: 1.7 },
   { cls: 'g-violet', lag: 2.5 },
 ];
-const SPARK = ['#ffffff', '#ffd166', '#ff9ec7', '#ff6a3d', '#7dffb5', '#b9a8ff'];
+/* sparkle colours follow the theme (read when a burst starts) */
+const THEME = ['--sun', '--pink', '--coral', '--mint', '--lilac'];
+let SPARK = ['#ffffff', '#ffd166', '#ff9ec7', '#ff6a3d', '#7dffb5', '#b9a8ff'];
+const readSpark = () => {
+  const cs = getComputedStyle(document.documentElement);
+  SPARK = ['#ffffff', ...THEME.map((v) => cs.getPropertyValue(v).trim() || '#ffffff')];
+};
 
 /*
  * Aurora + glitter that follows the pointer across the desktop.
@@ -55,7 +61,7 @@ export default function Glow() {
           r: 2.4 + Math.random() * 4.6, rot: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.2,
           col: SPARK[(Math.random() * SPARK.length) | 0], tw: Math.random() * 6 });
       }
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf) { readSpark(); raf = requestAnimationFrame(tick); }
     };
     const tick = () => {
       ctx.clearRect(0, 0, innerWidth, innerHeight);

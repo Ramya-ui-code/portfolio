@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { jobs, tools, work, contact } from '../data/content.js';
-const IDS = ['about', 'journey', 'work', 'skills', 'resume', 'terminal', 'contact']; // keep in sync with os/registry.js
+import { useContent } from '../data/store.jsx';
 
-const HELP = [
+const help = (ids) => [
   ['help', 'list commands'],
   ['whoami', 'who is Ramya'],
   ['experience', 'roles and dates'],
   ['skills', 'my toolbox'],
   ['projects', 'things I have built'],
   ['contact', 'how to reach me'],
-  ['open <app>', 'open a window: ' + IDS.join(', ')],
+  ['open <app>', 'open a window: ' + ids.join(', ')],
   ['date', 'local date and time'],
   ['clear', 'clear the screen'],
 ];
 
 /* A small working shell: commands print facts from the same data the other apps use. */
 export default function Terminal({ os }) {
+  const { jobs, tools, work, contact, profile, apps } = useContent();
+  const IDS = apps.filter((a) => !a.hidden).map((a) => a.id);
   const [lines, setLines] = useState([
     ['sys', 'ramya@portfolio — type "help" and press Enter.'],
   ]);
@@ -36,14 +37,14 @@ export default function Terminal({ os }) {
     const say = (t, k = 'out') => out.push([k, t]);
     switch ((c || '').toLowerCase()) {
       case '': break;
-      case 'help': HELP.forEach(([a, b]) => say(`${a.padEnd(12)} ${b}`)); break;
+      case 'help': help(IDS).forEach(([a, b]) => say(`${a.padEnd(12)} ${b}`)); break;
       case 'whoami':
-        say('Ramya Rajendran — Senior Software Engineer, Frontend Developer, Chennai.');
-        say('4 years building responsive web apps, business websites and e-commerce stores.');
+        say(`${profile.first} ${profile.last} — ${profile.title}, ${contact.city}.`);
+        say(profile.summary);
         break;
       case 'experience': jobs.forEach((j) => say(`${j.when.padEnd(30)} ${j.title}`)); break;
-      case 'skills': tools.forEach((g) => say(`${(g.h + ':').padEnd(18)} ${g.i.join(', ')}`)); break;
-      case 'projects': work.forEach((w) => say(`• ${w.h} — ${w.tag}`)); say('Tip: open work', 'dim'); break;
+      case 'skills': tools.forEach((g) => say(`${(g.name + ':').padEnd(18)} ${g.items.join(', ')}`)); break;
+      case 'projects': work.forEach((w) => say(`• ${w.title} — ${w.tag}`)); say('Tip: open work', 'dim'); break;
       case 'contact': say(`email  ${contact.email}`); say(`phone  ${contact.phone}`); say(`city   ${contact.city}`); break;
       case 'date': say(new Date().toString()); break;
       case 'open': {

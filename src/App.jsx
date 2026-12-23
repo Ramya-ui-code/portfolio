@@ -9,7 +9,7 @@ import Palette from './os/Palette.jsx';
 import Tour from './os/Tour.jsx';
 import MobileHome from './os/MobileHome.jsx';
 import Glow from './os/Glow.jsx';
-import { byId } from './os/registry.js';
+import { useApps } from './os/registry.js';
 import { gsap, motion } from './motion.js';
 
 
@@ -43,14 +43,18 @@ export default function App() {
   const mobile = useMobile();
   const z = useRef(10);
   const opened = useRef(0);
+  const { byId } = useApps();
+  const apps = useRef(byId);
+  apps.current = byId;
 
   const os = useMemo(() => ({
     open(id) {
       setPalette(false);
       setWins((ws) => {
         const found = ws.find((w) => w.id === id);
+        if (!apps.current[id]) return ws;
         if (found) return ws.map((w) => (w.id === id ? { ...w, min: false, closing: false, z: ++z.current } : w));
-        return [...ws, { id, z: ++z.current, min: false, max: false, closing: false, ...place(byId[id], opened.current++) }];
+        return [...ws, { id, z: ++z.current, min: false, max: false, closing: false, ...place(apps.current[id], opened.current++) }];
       });
     },
     focus(id) { setWins((ws) => (ws.find((w) => w.id === id)?.z === z.current ? ws : ws.map((w) => (w.id === id ? { ...w, z: ++z.current } : w)))); },
@@ -95,8 +99,9 @@ export default function App() {
       clearTimeout(id);
       id = setTimeout(() => setWins((ws) => ws.map((w) => {
         const W = innerWidth, H = innerHeight - 44;
-        const nw = Math.min(byId[w.id].w, W - 120);
-        const nh = Math.min(byId[w.id].h, H - 24);
+        const a = apps.current[w.id] || w;
+        const nw = Math.min(a.w, W - 120);
+        const nh = Math.min(a.h, H - 24);
         return { ...w, w: nw, h: nh, x: Math.min(Math.max(96, w.x), Math.max(96, W - nw - 16)), y: Math.min(Math.max(8, w.y), Math.max(8, H - nh - 8)) };
       })), 150);
     };
@@ -129,7 +134,7 @@ export default function App() {
             <TopBar os={os} />
             <main className="desk">
               {mobile ? <MobileHome os={os} /> : <><Rail os={os} wins={wins} /><Widgets os={os} /></>}
-              {wins.map((w) => (
+              {wins.filter((w) => byId[w.id]).map((w) => (
                 <Window key={w.id} app={byId[w.id]} win={w} os={os} mobile={mobile} focused={w.z === topZ && !w.min} />
               ))}
             </main>

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, Draggable, motion } from '../motion.js';
-import { icons } from './icons.jsx';
+import { AppIcon } from './icons.jsx';
 
 /*
  * One app window. The outer element is dragged (x/y); the inner element
@@ -80,11 +80,11 @@ export default function Window({ app, win, os, mobile, focused }) {
             {!mobile && <button className="l-min" aria-label={`Minimise ${app.title}`} onClick={() => os.minimize(win.id)} />}
             {!mobile && <button className="l-max" aria-label={`${win.max ? 'Restore' : 'Maximise'} ${app.title}`} onClick={() => os.toggleMax(win.id)} />}
           </div>
-          <div className="bar-title"><span className="bar-icon">{icons[app.id]}</span>{app.title}</div>
+          <div className="bar-title"><span className="bar-icon"><AppIcon app={app} /></span>{app.title}</div>
           {mobile ? <button className="sheet-done" onClick={() => os.close(win.id)}>Done</button> : <span className="bar-hint">{app.hint}</span>}
         </header>
         <div className="win-body" data-lenis-prevent>
-          <C os={os} />
+          <C os={os} appId={app.id} />
         </div>
       </div>
     </section>

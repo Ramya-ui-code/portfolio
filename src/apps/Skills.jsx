@@ -1,10 +1,11 @@
 import { useRef } from 'react';
-import { tools } from '../data/content.js';
+import { useContent } from '../data/store.jsx';
 import { gsap, useGSAP, magnetize } from '../motion.js';
 
 export default function Skills() {
   const ref = useRef(null);
-  useGSAP(() => magnetize(gsap.utils.toArray('.chip', ref.current), 0.25), { scope: ref });
+  const { tools } = useContent();
+  useGSAP(() => magnetize(gsap.utils.toArray('.chip', ref.current), 0.25), { scope: ref, dependencies: [tools], revertOnUpdate: true });
 
   return (
     <div className="app skills-app" ref={ref}>
@@ -13,10 +14,10 @@ export default function Skills() {
         <p className="muted">Move your cursor over the chips — they're magnetic.</p>
       </header>
       <div className="toolbox">
-        {tools.map((g) => (
-          <div className="spot grp" key={g.h}>
-            <h3><i style={{ background: g.c === '#ffffff' ? 'var(--lilac)' : g.c }} />{g.h}<small>{g.i.length}</small></h3>
-            <div className="chips">{g.i.map((x) => <span className="chip" key={x}>{x}</span>)}</div>
+        {tools.map((g, n) => (
+          <div className="spot grp" key={n}>
+            <h3><i style={{ background: g.color }} />{g.name}<small>{g.items.length}</small></h3>
+            <div className="chips">{g.items.map((x, k) => <span className="chip" key={k}>{x}</span>)}</div>
           </div>
         ))}
       </div>

@@ -1,0 +1,310 @@
+{
+  "updated": "2026-12-23T00:00:00.000Z",
+  "profile": {
+    "first": "Ramya",
+    "last": "Rajendran",
+    "initials": "RR",
+    "title": "Senior Software Engineer · Frontend Developer",
+    "status": "Open to frontend roles and freelance work",
+    "summary": "Frontend Developer with 4 years of experience building responsive web applications, business websites and e-commerce platforms using React.js, Angular, JavaScript (ES6+), HTML5, CSS3 and Tailwind CSS. Skilled in WordPress, Elementor, Webflow and Shopify development, cross-browser compatibility and SEO best practices. Promoted from Associate Developer to Senior Software Engineer at the same company.",
+    "company": "Vinsinfo Pvt Ltd, Chennai",
+    "journeyIntro": "Every step at Vinsinfo Pvt Ltd, Chennai — from first commit to leading modules of an AI platform."
+  },
+  "contact": {
+    "email": "ramya.techinfo2617@gmail.com",
+    "phone": "+91 9047302245",
+    "city": "Chennai, Tamil Nadu, India"
+  },
+  "education": {
+    "degree": "Bachelor of Engineering",
+    "school": "Sona College of Technology, Salem",
+    "when": "August 2018 – June 2022",
+    "cgpa": "8.3",
+    "scale": "10.00"
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "years of frontend experience",
+      "short": "years"
+    },
+    {
+      "value": "3",
+      "label": "promotions at Vinsinfo",
+      "short": "promotions"
+    },
+    {
+      "value": "5",
+      "label": "CMS and e-commerce platforms",
+      "short": ""
+    },
+    {
+      "value": "8.3",
+      "label": "CGPA, B.E. at Sona College",
+      "short": "CGPA"
+    }
+  ],
+  "work": [
+    {
+      "id": "otemis",
+      "tag": "AI platform",
+      "title": "Otemis AI platform",
+      "text": "Built the Admin and Operator modules of the Otemis AI platform, with issue reporting, machine selection and shift-based data entry features with form validation — using AI-assisted development with Claude AI.",
+      "stack": [
+        "React.js",
+        "JavaScript",
+        "HTML5",
+        "Tailwind CSS",
+        "Claude AI"
+      ],
+      "thumb": "otemis",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    },
+    {
+      "id": "ice",
+      "tag": "Brand website",
+      "title": "Ice cream brand",
+      "text": "Built a responsive website for an ice cream brand.",
+      "stack": [
+        "Responsive web design"
+      ],
+      "thumb": "ice",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    },
+    {
+      "id": "shinrai",
+      "tag": "Business website",
+      "title": "Shinrai",
+      "text": "Built a responsive website for Shinrai, a booking and consulting business.",
+      "stack": [
+        "Responsive web design",
+        "Booking & consulting"
+      ],
+      "thumb": "shinrai",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    },
+    {
+      "id": "ai",
+      "tag": "WordPress",
+      "title": "AI-focused website",
+      "text": "Developed an AI-focused website in WordPress with Elementor, including Light/Dark mode theming.",
+      "stack": [
+        "WordPress",
+        "Elementor",
+        "Light/Dark mode"
+      ],
+      "thumb": "ai",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    },
+    {
+      "id": "poc",
+      "tag": "Proof of concept",
+      "title": "React + Tailwind PoC",
+      "text": "Built a proof of concept (PoC) in React.js and Tailwind CSS with a component-based, mobile-first interface.",
+      "stack": [
+        "React.js",
+        "Tailwind CSS",
+        "Mobile-first design"
+      ],
+      "thumb": "poc",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    },
+    {
+      "id": "revamp",
+      "tag": "Website revamp",
+      "title": "Company website revamp",
+      "text": "Revamped company websites with a modern, responsive UI, improving layout consistency and user experience across devices.",
+      "stack": [
+        "Responsive web design"
+      ],
+      "thumb": "revamp",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    },
+    {
+      "id": "care",
+      "tag": "Website care",
+      "title": "PHP & Zifo client websites",
+      "text": "Maintained PHP and Zifo client websites with daily updates and UI fixes.",
+      "stack": [
+        "PHP",
+        "UI fixes",
+        "Daily updates"
+      ],
+      "thumb": "care",
+      "image": "",
+      "color": "#5b62ff",
+      "link": ""
+    }
+  ],
+  "tools": [
+    {
+      "name": "Languages",
+      "color": "#ff6b4a",
+      "items": [
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "Sass/SCSS"
+      ]
+    },
+    {
+      "name": "Frameworks and libraries",
+      "color": "#ffd166",
+      "items": [
+        "React.js",
+        "Angular",
+        "Ionic",
+        "jQuery"
+      ]
+    },
+    {
+      "name": "UI development",
+      "color": "#8f93ff",
+      "items": [
+        "Tailwind CSS",
+        "Bootstrap",
+        "Angular Material",
+        "Responsive web design",
+        "Mobile-first design",
+        "Cross-browser compatibility"
+      ]
+    },
+    {
+      "name": "CMS and e-commerce",
+      "color": "#5cf2a6",
+      "items": [
+        "WordPress",
+        "Elementor",
+        "Webflow",
+        "Shopify",
+        "BigCommerce"
+      ]
+    },
+    {
+      "name": "Tools",
+      "color": "#ff9ec4",
+      "items": [
+        "Figma",
+        "Git",
+        "Chrome DevTools",
+        "VS Code",
+        "Claude AI"
+      ]
+    },
+    {
+      "name": "Other",
+      "color": "#b9a8ff",
+      "items": [
+        "Search engine optimization (SEO)",
+        "Form validation",
+        "Light/Dark mode theming"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "when": "April 2026 – Present",
+      "title": "Senior Software Engineer Level II",
+      "short": "SSE Level II",
+      "points": [
+        "Built the Admin and Operator modules of the **Otemis AI platform** using React.js, JavaScript, HTML5 and Tailwind CSS, with AI-assisted development using Claude AI.",
+        "Developed issue reporting, machine selection and shift-based data entry features with form validation.",
+        "Built responsive websites for an ice cream brand and for Shinrai (booking and consulting).",
+        "Maintained PHP and Zifo client websites with daily updates and UI fixes."
+      ]
+    },
+    {
+      "when": "July 2025 – April 2026",
+      "title": "Senior UI Developer",
+      "short": "Senior UI",
+      "points": [
+        "Revamped company websites with a modern, responsive UI, improving layout consistency and user experience across devices.",
+        "Built a proof of concept in React.js and Tailwind CSS with a component-based, mobile-first interface.",
+        "Developed WordPress websites with Elementor, including an AI-focused website with Light/Dark mode theming."
+      ]
+    },
+    {
+      "when": "January 2024 – June 2025",
+      "title": "UI Developer",
+      "short": "UI Developer",
+      "points": [
+        "Developed responsive web pages and UI features using HTML5, CSS3, Sass, JavaScript, jQuery, Bootstrap and Angular.",
+        "Built responsive, cross-browser compatible interfaces with Tailwind CSS, including Light/Dark mode support.",
+        "Customized WordPress themes and plugins, enhanced existing layouts and implemented new page designs."
+      ]
+    },
+    {
+      "when": "December 2022 – December 2023",
+      "title": "Associate Developer",
+      "short": "Associate",
+      "points": [
+        "Built responsive interfaces with HTML, CSS and JavaScript, following structured, maintainable coding practices.",
+        "Contributed to web and hybrid mobile application development using Angular and Ionic.",
+        "Supported WordPress projects through theme customization and frontend enhancements."
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "about",
+      "title": "About me",
+      "hint": "Who I am",
+      "hidden": false
+    },
+    {
+      "id": "journey",
+      "title": "Journey",
+      "hint": "Four roles, one climb",
+      "hidden": false
+    },
+    {
+      "id": "work",
+      "title": "Work",
+      "hint": "Things I have built",
+      "hidden": false
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "hint": "My toolbox",
+      "hidden": false
+    },
+    {
+      "id": "resume",
+      "title": "Resume",
+      "hint": "Read or download",
+      "hidden": false
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "hint": "Type help",
+      "hidden": false
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "hint": "Let's talk",
+      "hidden": false
+    }
+  ],
+  "theme": {
+    "coral": "#ff6a3d",
+    "pink": "#ff9ec7",
+    "sun": "#ffd166",
+    "lilac": "#b9a8ff",
+    "mint": "#5cf2a6"
+  }
+}

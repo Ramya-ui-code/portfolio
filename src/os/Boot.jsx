@@ -1,8 +1,10 @@
+import { useContent } from '../data/store.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP, motion } from '../motion.js';
 
 /* Start screen: a kolam draws itself while the OS "boots", then the visitor steps in. */
 export default function Boot({ onDone }) {
+  const { profile } = useContent();
   const ref = useRef(null);
   const [ready, setReady] = useState(!motion);
   const btn = useRef(null);
@@ -35,7 +37,7 @@ export default function Boot({ onDone }) {
       <svg className="boot-kolam" viewBox="-75 -75 150 150" aria-hidden="true">
         <defs>
           <linearGradient id="bk" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff6a3d" /><stop offset=".55" stopColor="#ff9ec7" /><stop offset="1" stopColor="#ffd166" />
+            <stop offset="0" style={{ stopColor: 'var(--coral)' }} /><stop offset=".55" style={{ stopColor: 'var(--pink)' }} /><stop offset="1" style={{ stopColor: 'var(--sun)' }} />
           </linearGradient>
         </defs>
         <path d="M0 -60 C33 -60 45 -45 45 -15 C45 15 15 15 15 0 C15 -15 -15 -15 -15 0 C-15 15 -45 15 -45 -15 C-45 -45 -33 -60 0 -60 Z" />
@@ -44,7 +46,7 @@ export default function Boot({ onDone }) {
         <path d="M60 0 C60 33 45 45 15 45 C-15 45 -15 15 0 15 C15 15 15 -15 0 -15 C-15 -15 -15 -45 15 -45 C45 -45 60 -33 60 0 Z" />
         {dots.map(([x, y]) => <circle key={`${x},${y}`} cx={x} cy={y} r="3.6" />)}
       </svg>
-      <h1 className="boot-name">Ramya <span className="grad">Rajendran</span></h1>
+      <h1 className="boot-name">{profile.first} <span className="grad">{profile.last}</span></h1>
       <p className="boot-sub">Senior Software Engineer · Frontend Developer</p>
       <div className="boot-bar" aria-hidden="true"><i /></div>
       <button ref={btn} className={`btn solid boot-go${ready ? ' on' : ''}`} onClick={enter} data-cursor="Enter">

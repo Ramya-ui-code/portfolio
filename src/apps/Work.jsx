@@ -1,26 +1,31 @@
 import { useState } from 'react';
-import { work, thumbs } from '../data/content.js';
+import { useContent, safeUrl } from '../data/store.jsx';
+import Thumb from '../components/Thumb.jsx';
 
 /* Project grid; picking one opens its detail view inside the same window. */
 export default function Work() {
+  const { work } = useContent();
   const [sel, setSel] = useState(null);
   const p = sel !== null ? work[sel] : null;
 
   if (p) {
+    const link = safeUrl(p.link);
     return (
       <div className="app work-app">
         <div className="detail">
           <button className="back" onClick={() => setSel(null)}>← All projects</button>
-          {/* illustrations are static SVG strings authored in content.js */}
-          <div className="d-thumb" dangerouslySetInnerHTML={{ __html: thumbs[p.t] }} />
+          <Thumb p={p} className="d-thumb" />
           <span className="tag">{p.tag}</span>
-          <h2>{p.h}</h2>
-          <p className="d-text">{p.p}</p>
-          <ul className="stack-l">{p.s.map((s) => <li key={s}>{s}</li>)}</ul>
-          <div className="d-nav">
-            <button className="btn ghost" onClick={() => setSel((sel - 1 + work.length) % work.length)}>Previous</button>
-            <button className="btn ghost" onClick={() => setSel((sel + 1) % work.length)}>Next project</button>
-          </div>
+          <h2>{p.title}</h2>
+          <p className="d-text">{p.text}</p>
+          <ul className="stack-l">{p.stack.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          {link && <a className="btn solid d-link" href={link} target="_blank" rel="noreferrer">Visit the site ↗</a>}
+          {work.length > 1 && (
+            <div className="d-nav">
+              <button className="btn ghost" onClick={() => setSel((sel - 1 + work.length) % work.length)}>Previous</button>
+              <button className="btn ghost" onClick={() => setSel((sel + 1) % work.length)}>Next project</button>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -34,10 +39,10 @@ export default function Work() {
       </header>
       <div className="w-grid">
         {work.map((w, i) => (
-          <button className="spot w-card" key={w.h} onClick={() => setSel(i)} data-cursor="Open">
-            <div className="thumb" dangerouslySetInnerHTML={{ __html: thumbs[w.t] }} />
+          <button className="spot w-card" key={w.id || i} onClick={() => setSel(i)}>
+            <Thumb p={w} />
             <span className="tag">{w.tag}</span>
-            <h3>{w.h}</h3>
+            <h3>{w.title}</h3>
           </button>
         ))}
       </div>

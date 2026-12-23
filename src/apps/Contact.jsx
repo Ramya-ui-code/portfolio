@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { contact } from '../data/content.js';
+import { useContent } from '../data/store.jsx';
 
 /* Composer that hands the message to the visitor's own email app (the site has no server). */
 export default function Contact() {
+  const { contact } = useContent();
+  const tel = contact.phone.replace(/[^+\d]/g, '');
   const [name, setName] = useState('');
   const [about, setAbout] = useState('');
   const [msg, setMsg] = useState('');
@@ -29,7 +31,7 @@ export default function Contact() {
       <a className="mail" href={`mailto:${contact.email}`} data-cursor="Mail">{contact.email} ↗</a>
       <div className="c-row">
         <button className="copy" type="button" onClick={copy} data-cursor="Copy">Copy email</button>
-        <a className="c-pill" href={`tel:${contact.tel}`} data-cursor="Call">{contact.phone}</a>
+        <a className="c-pill" href={`tel:${tel}`} data-cursor="Call">{contact.phone}</a>
         <span className="c-pill">{contact.city}</span>
       </div>
 

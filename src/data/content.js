@@ -1,3 +1,4 @@
+/* Built-in project pictures and code-only bits. Everything editable lives in content.json. */
 export const thumbs = {
   otemis: `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#2b30ff"/><circle cx="350" cy="40" r="90" fill="#3a3fff"/>
     <rect x="40" y="40" width="320" height="230" rx="14" fill="#fff"/><rect x="40" y="40" width="80" height="230" rx="14" fill="#eceaff"/><rect x="106" y="40" width="14" height="230" fill="#eceaff"/>
@@ -43,66 +44,7 @@ export const thumbs = {
     <circle cx="110" cy="250" r="14" fill="#5cf2a6"/><path d="M103 250l5 5 9-10" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="134" y="244" width="110" height="12" rx="6" fill="#3a4a72"/></svg>`
 };
-export const work = [
-  {t:'otemis', tag:'AI platform', h:'Otemis AI platform', p:'Built the Admin and Operator modules of the Otemis AI platform, with issue reporting, machine selection and shift-based data entry features with form validation — using AI-assisted development with Claude AI.', s:['React.js','JavaScript','HTML5','Tailwind CSS','Claude AI']},
-  {t:'ice', tag:'Brand website', h:'Ice cream brand', p:'Built a responsive website for an ice cream brand.', s:['Responsive web design']},
-  {t:'shinrai', tag:'Business website', h:'Shinrai', p:'Built a responsive website for Shinrai, a booking and consulting business.', s:['Responsive web design','Booking & consulting']},
-  {t:'ai', tag:'WordPress', h:'AI-focused website', p:'Developed an AI-focused website in WordPress with Elementor, including Light/Dark mode theming.', s:['WordPress','Elementor','Light/Dark mode']},
-  {t:'poc', tag:'Proof of concept', h:'React + Tailwind PoC', p:'Built a proof of concept (PoC) in React.js and Tailwind CSS with a component-based, mobile-first interface.', s:['React.js','Tailwind CSS','Mobile-first design']},
-  {t:'revamp', tag:'Website revamp', h:'Company website revamp', p:'Revamped company websites with a modern, responsive UI, improving layout consistency and user experience across devices.', s:['Responsive web design']},
-  {t:'care', tag:'Website care', h:'PHP & Zifo client websites', p:'Maintained PHP and Zifo client websites with daily updates and UI fixes.', s:['PHP','UI fixes','Daily updates']}
-];
-export const tools = [
-  {h:'Languages', c:'#ff6b4a', i:['JavaScript (ES6+)','HTML5','CSS3','Sass/SCSS']},
-  {h:'Frameworks and libraries', c:'#ffd166', i:['React.js','Angular','Ionic','jQuery']},
-  {h:'UI development', c:'#8f93ff', i:['Tailwind CSS','Bootstrap','Angular Material','Responsive web design','Mobile-first design','Cross-browser compatibility']},
-  {h:'CMS and e-commerce', c:'#5cf2a6', i:['WordPress','Elementor','Webflow','Shopify','BigCommerce']},
-  {h:'Tools', c:'#ff9ec4', i:['Figma','Git','Chrome DevTools','VS Code','Claude AI']},
-  {h:'Other', c:'#ffffff', i:['Search engine optimization (SEO)','Form validation','Light/Dark mode theming']}
-];
-
-export const jobs = [
-  { when: 'April 2026 – Present', title: 'Senior Software Engineer Level II', points: [
-    ['Built the Admin and Operator modules of the ', 'Otemis AI platform', ' using React.js, JavaScript, HTML5 and Tailwind CSS, with AI-assisted development using Claude AI.'],
-    'Developed issue reporting, machine selection and shift-based data entry features with form validation.',
-    'Built responsive websites for an ice cream brand and for Shinrai (booking and consulting).',
-    'Maintained PHP and Zifo client websites with daily updates and UI fixes.'] },
-  { when: 'July 2025 – April 2026', title: 'Senior UI Developer', points: [
-    'Revamped company websites with a modern, responsive UI, improving layout consistency and user experience across devices.',
-    'Built a proof of concept in React.js and Tailwind CSS with a component-based, mobile-first interface.',
-    'Developed WordPress websites with Elementor, including an AI-focused website with Light/Dark mode theming.'] },
-  { when: 'January 2024 – June 2025', title: 'UI Developer', points: [
-    'Developed responsive web pages and UI features using HTML5, CSS3, Sass, JavaScript, jQuery, Bootstrap and Angular.',
-    'Built responsive, cross-browser compatible interfaces with Tailwind CSS, including Light/Dark mode support.',
-    'Customized WordPress themes and plugins, enhanced existing layouts and implemented new page designs.'] },
-  { when: 'December 2022 – December 2023', title: 'Associate Developer', points: [
-    'Built responsive interfaces with HTML, CSS and JavaScript, following structured, maintainable coding practices.',
-    'Contributed to web and hybrid mobile application development using Angular and Ionic.',
-    'Supported WordPress projects through theme customization and frontend enhancements.'] },
-];
-
-export const rungs = [['Associate', 28], ['UI Developer', 50], ['Senior UI', 74], ['SSE Level II', 100]];
-
-export const stats = [
-  [4, 0, 'years of frontend experience'],
-  [3, 0, 'promotions at Vinsinfo'],
-  [5, 0, 'CMS and e-commerce platforms'],
-  [8.3, 1, 'CGPA, B.E. at Sona College'],
-];
 
 export const marquee = ['React.js', 'Angular', 'Tailwind CSS', 'JavaScript ES6+', 'WordPress', 'Shopify', 'Webflow', 'Sass', 'Ionic', 'Figma', 'Elementor', 'BigCommerce'];
 
 export const code = [['k','const '],['p','ramya'],['',' = {\n  role: '],['s','"Frontend Developer"'],['',',\n  city: '],['s','"Chennai"'],['',',\n  stack: ['],['s','"React"'],['',', '],['s','"Angular"'],['',',\n          '],['s','"Tailwind"'],['','],\n  buildsWith: '],['s','"AI"'],['',',\n  loves: '],['s','"friendly UI"'],['','\n};']];
-
-export const contact = {
-  email: 'ramya.techinfo2617@gmail.com',
-  phone: '+91 9047302245',
-  tel: '+919047302245',
-  city: 'Chennai, Tamil Nadu, India',
-};
-
-export const summary = 'Frontend Developer with 4 years of experience building responsive web applications, business websites and e-commerce platforms using React.js, Angular, JavaScript (ES6+), HTML5, CSS3 and Tailwind CSS. Skilled in WordPress, Elementor, Webflow and Shopify development, cross-browser compatibility and SEO best practices. Promoted from Associate Developer to Senior Software Engineer at the same company.';
-
-export const education = { degree: 'Bachelor of Engineering', school: 'Sona College of Technology, Salem', when: 'August 2018 – June 2022', cgpa: '8.3 / 10.00' };
-
-export const company = 'Vinsinfo Pvt Ltd, Chennai';

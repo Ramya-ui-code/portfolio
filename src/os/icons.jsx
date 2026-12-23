@@ -49,4 +49,21 @@ export const icons = {
       <path d="M14 30L50 15 41 50l-9-13-18-7z" /><path d="M32 37l18-22" />
     </Tile>
   ),
+  admin: (
+    <Tile id="admin" from="#3b3550" to="#1c1928">
+      <path d="M18 46l15-15" /><path d="M33 31l4-11 7-3 3 3-3 7-11 4z" stroke="#ffd166" /><circle cx="18" cy="46" r="3" />
+    </Tile>
+  ),
 };
+
+/* Icon for any app: built-in glyphs, or a letter/emoji tile for apps added in Admin. */
+export function AppIcon({ app }) {
+  if (icons[app.id]) return icons[app.id];
+  const glyph = [...String(app.glyph || app.title || '?')].slice(0, 2).join('');
+  return (
+    <Tile id={app.id} from={app.from || '#ff6a3d'} to={app.to || '#ff9ec7'}>
+      <text x="32" y="33" textAnchor="middle" dominantBaseline="central" fill="#fff" stroke="none"
+        fontFamily="Sora, system-ui, sans-serif" fontWeight="700" fontSize={glyph.length > 1 && /^[\x00-\x7f]+$/.test(glyph) ? 22 : 28}>{glyph}</text>
+    </Tile>
+  );
+}
