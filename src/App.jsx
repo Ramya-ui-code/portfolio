@@ -9,6 +9,7 @@ import Window from './os/Window.jsx';
 import Palette from './os/Palette.jsx';
 import Tour from './os/Tour.jsx';
 import MobileHome from './os/MobileHome.jsx';
+import Glow from './os/Glow.jsx';
 import { byId } from './os/registry.js';
 import { gsap, motion } from './motion.js';
 
@@ -133,6 +134,7 @@ export default function App() {
       <Cursor />
       <div className={`os${booted ? ' on' : ''}`}>
         <KolamField progress={progress} at={KOLAM_AT} atSmall={KOLAM_PHONE} />
+        <Glow />
         {booted && (
           <>
             <TopBar os={os} />
