@@ -12,8 +12,6 @@ import Glow from './os/Glow.jsx';
 import { byId } from './os/registry.js';
 import { gsap, motion } from './motion.js';
 
-const KOLAM_AT = [0.5, 0.52, 0.32];
-const KOLAM_PHONE = [0.5, 0.86, 0.26];
 const TOUR_KEY = 'ramyaos-tour-seen';
 
 const useMobile = () => {
@@ -46,7 +44,6 @@ export default function App() {
   const mobile = useMobile();
   const z = useRef(10);
   const opened = useRef(0);
-  const progress = useRef({ v: motion ? 0 : 1 });
 
   const os = useMemo(() => ({
     open(id) {
@@ -74,7 +71,6 @@ export default function App() {
 
   const onBooted = () => {
     setBooted(true);
-    if (motion) gsap.to(progress.current, { v: 1, duration: 3, ease: 'power2.inOut' });
     if (!matchMedia('(max-width: 820px)').matches) os.open('about');
     let seen = false;
     try { seen = localStorage.getItem(TOUR_KEY) === '1'; } catch { /* ignore */ }
@@ -131,7 +127,7 @@ export default function App() {
   return (
     <>
       <div className={`os${booted ? ' on' : ''}`}>
-        <KolamField progress={progress} at={KOLAM_AT} atSmall={KOLAM_PHONE} />
+        <KolamField />
         <Glow />
         {booted && (
           <>

@@ -45,12 +45,11 @@ export default function Boot({ onDone }) {
         {dots.map(([x, y]) => <circle key={`${x},${y}`} cx={x} cy={y} r="3.6" />)}
       </svg>
       <h1 className="boot-name">Ramya<span className="grad">OS</span></h1>
-      <p className="boot-sub">The portfolio of Ramya Rajendran, frontend developer</p>
+      <p className="boot-sub">The portfolio of Ramya Rajendran, Frontend Developer</p>
       <div className="boot-bar" aria-hidden="true"><i /></div>
       <button ref={btn} className={`btn solid boot-go${ready ? ' on' : ''}`} onClick={enter} data-cursor="Enter">
         Click to enter
       </button>
-      <p className="boot-tip">Best with a mouse or trackpad · works on phones too</p>
     </div>
   );
 }

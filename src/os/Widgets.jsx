@@ -17,11 +17,6 @@ export default function Widgets({ os }) {
         <b>{chennaiTime(now)}</b>
         <span className="muted">{chennaiDate(now)}</span>
       </div>
-      <button className="spot widget w-now" onClick={() => os.open('work')} data-cursor="Open">
-        <span className="muted small"><span className="pulse" />Now building</span>
-        <b>Otemis AI platform</b>
-        <span className="muted">Admin and Operator modules · React.js, Tailwind CSS, Claude AI</span>
-      </button>
       <div className="spot widget w-stats">
         <div><b className="c1">4</b><span>years</span></div>
         <div><b className="c2">3</b><span>promotions</span></div>
@@ -30,6 +25,7 @@ export default function Widgets({ os }) {
       <div className="widget w-note">
         <b>Hi, I'm Ramya!</b>
         <p>Open an app from the left, drag windows by their title bar, or press <kbd>Ctrl K</kbd> to search. Try the Terminal too.</p>
+        <button className="w-tour" onClick={os.startTour}>Take the tour →</button>
       </div>
     </aside>
   );
