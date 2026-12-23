@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { jobs, tools, work, contact } from '../data/content.js';
-const IDS = ['about', 'journey', 'work', 'skills', 'terminal', 'contact']; // keep in sync with os/registry.js
+const IDS = ['about', 'journey', 'work', 'skills', 'resume', 'terminal', 'contact']; // keep in sync with os/registry.js
 
 const HELP = [
   ['help', 'list commands'],

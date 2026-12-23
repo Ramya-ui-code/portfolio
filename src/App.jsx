@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Cursor from './components/Cursor.jsx';
 import KolamField from './components/KolamField.jsx';
 import Boot from './os/Boot.jsx';
 import TopBar from './os/TopBar.jsx';
@@ -131,7 +130,6 @@ export default function App() {
 
   return (
     <>
-      <Cursor />
       <div className={`os${booted ? ' on' : ''}`}>
         <KolamField progress={progress} at={KOLAM_AT} atSmall={KOLAM_PHONE} />
         <Glow />

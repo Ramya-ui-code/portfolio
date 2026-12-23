@@ -34,6 +34,11 @@ export const icons = {
       <path d="M32 13l4.5 11.5L48 29l-11.5 4.5L32 45l-4.5-11.5L16 29l11.5-4.5z" />
     </Tile>
   ),
+  resume: (
+    <Tile id="resume" from="#ffd166" to="#ff9a3d">
+      <path d="M20 12h17l9 9v31H20z" /><path d="M37 12v9h9" /><path d="M26 32h14M26 39h14M26 46h9" />
+    </Tile>
+  ),
   terminal: (
     <Tile id="terminal" from="#2a2838" to="#14121c">
       <path d="M16 22l9 8-9 8" /><path d="M30 41h17" stroke="#ffd166" />

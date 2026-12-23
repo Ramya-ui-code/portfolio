@@ -34,23 +34,31 @@ export const thumbs = {
     <g transform="rotate(-6 110 160)"><rect x="30" y="80" width="150" height="130" rx="10" fill="#f1e5df"/><rect x="30" y="80" width="150" height="20" rx="10" fill="#c9b8ae"/><rect x="44" y="114" width="122" height="40" fill="#d8c9c0"/><rect x="44" y="162" width="58" height="8" fill="#c9b8ae"/><rect x="44" y="176" width="90" height="8" fill="#c9b8ae"/></g>
     <path d="M188 150 h34 m-12 -12 l12 12 l-12 12" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     <g transform="rotate(4 300 150)"><rect x="232" y="56" width="148" height="190" rx="14" fill="#fff"/><rect x="232" y="56" width="148" height="24" rx="12" fill="#0d0c22"/><circle cx="246" cy="68" r="4" fill="#ff6b4a"/><circle cx="258" cy="68" r="4" fill="#ffd166"/>
-    <rect x="246" y="94" width="120" height="62" rx="10" fill="#2b30ff"/><circle cx="340" cy="114" r="14" fill="#ffd166"/><rect x="246" y="166" width="56" height="56" rx="10" fill="#eceaff"/><rect x="310" y="166" width="56" height="56" rx="10" fill="#eceaff"/><rect x="258" y="178" width="30" height="6" rx="3" fill="#2b30ff"/><rect x="322" y="178" width="30" height="6" rx="3" fill="#ff6b4a"/></g></svg>`
+    <rect x="246" y="94" width="120" height="62" rx="10" fill="#2b30ff"/><circle cx="340" cy="114" r="14" fill="#ffd166"/><rect x="246" y="166" width="56" height="56" rx="10" fill="#eceaff"/><rect x="310" y="166" width="56" height="56" rx="10" fill="#eceaff"/><rect x="258" y="178" width="30" height="6" rx="3" fill="#2b30ff"/><rect x="322" y="178" width="30" height="6" rx="3" fill="#ff6b4a"/></g></svg>`,
+  care: `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#1f2a44"/><circle cx="330" cy="60" r="80" fill="#263457"/>
+    <rect x="50" y="50" width="220" height="160" rx="12" fill="#fff"/><rect x="50" y="50" width="220" height="22" rx="11" fill="#0d0c22"/><circle cx="64" cy="61" r="4" fill="#ff6a3d"/><circle cx="76" cy="61" r="4" fill="#ffd166"/>
+    <rect x="66" y="88" width="120" height="10" rx="5" fill="#0d0c22"/><rect x="66" y="106" width="170" height="7" rx="3.5" fill="#c9cbff"/><rect x="66" y="120" width="150" height="7" rx="3.5" fill="#c9cbff"/>
+    <rect x="66" y="142" width="80" height="50" rx="8" fill="#eceaff"/><rect x="156" y="142" width="98" height="50" rx="8" fill="#ffe3d6"/>
+    <g transform="translate(290 190) rotate(-35)"><rect x="-10" y="-60" width="20" height="80" rx="6" fill="#ffd166"/><path d="M-22 -60a22 22 0 1 1 44 0l-8 0v-12h-28v12z" fill="#ff9ec7"/></g>
+    <circle cx="110" cy="250" r="14" fill="#5cf2a6"/><path d="M103 250l5 5 9-10" stroke="#1f2a44" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="134" y="244" width="110" height="12" rx="6" fill="#3a4a72"/></svg>`
 };
 export const work = [
-  {t:'otemis', tag:'AI platform', h:'Otemis AI platform', p:'Admin and Operator modules with issue reporting, machine selection and shift-based data entry, all with form validation — built with AI-assisted development.', s:['React.js','Tailwind CSS','JavaScript','Claude AI']},
-  {t:'ice', tag:'Brand website', h:'Ice cream brand', p:'A bright, responsive website for an ice cream brand that looks as good on a phone as it does on a desktop.', s:['Responsive design','HTML5','CSS3']},
-  {t:'shinrai', tag:'Business website', h:'Shinrai', p:'A responsive website for Shinrai, a booking and consulting business, designed to make the next step easy for visitors.', s:['Responsive design','Booking & consulting']},
-  {t:'ai', tag:'WordPress', h:'AI-focused website', p:'A WordPress website built with Elementor for an AI-focused brand, with Light and Dark mode theming.', s:['WordPress','Elementor','Light/Dark mode']},
-  {t:'poc', tag:'Proof of concept', h:'React + Tailwind PoC', p:'A component-based, mobile-first proof of concept that showed how a modern React interface could look and feel.', s:['React.js','Tailwind CSS','Mobile-first']},
-  {t:'revamp', tag:'Website revamp', h:'Company website revamp', p:'A modern, responsive refresh of company websites that improved layout consistency and user experience across devices.', s:['HTML5','Sass','JavaScript']}
+  {t:'otemis', tag:'AI platform', h:'Otemis AI platform', p:'Built the Admin and Operator modules of the Otemis AI platform, with issue reporting, machine selection and shift-based data entry features with form validation — using AI-assisted development with Claude AI.', s:['React.js','JavaScript','HTML5','Tailwind CSS','Claude AI']},
+  {t:'ice', tag:'Brand website', h:'Ice cream brand', p:'Built a responsive website for an ice cream brand.', s:['Responsive web design']},
+  {t:'shinrai', tag:'Business website', h:'Shinrai', p:'Built a responsive website for Shinrai, a booking and consulting business.', s:['Responsive web design','Booking & consulting']},
+  {t:'ai', tag:'WordPress', h:'AI-focused website', p:'Developed an AI-focused website in WordPress with Elementor, including Light/Dark mode theming.', s:['WordPress','Elementor','Light/Dark mode']},
+  {t:'poc', tag:'Proof of concept', h:'React + Tailwind PoC', p:'Built a proof of concept (PoC) in React.js and Tailwind CSS with a component-based, mobile-first interface.', s:['React.js','Tailwind CSS','Mobile-first design']},
+  {t:'revamp', tag:'Website revamp', h:'Company website revamp', p:'Revamped company websites with a modern, responsive UI, improving layout consistency and user experience across devices.', s:['Responsive web design']},
+  {t:'care', tag:'Website care', h:'PHP & Zifo client websites', p:'Maintained PHP and Zifo client websites with daily updates and UI fixes.', s:['PHP','UI fixes','Daily updates']}
 ];
 export const tools = [
   {h:'Languages', c:'#ff6b4a', i:['JavaScript (ES6+)','HTML5','CSS3','Sass/SCSS']},
-  {h:'Frameworks', c:'#ffd166', i:['React.js','Angular','Ionic','jQuery']},
+  {h:'Frameworks and libraries', c:'#ffd166', i:['React.js','Angular','Ionic','jQuery']},
   {h:'UI development', c:'#8f93ff', i:['Tailwind CSS','Bootstrap','Angular Material','Responsive web design','Mobile-first design','Cross-browser compatibility']},
-  {h:'CMS & e-commerce', c:'#5cf2a6', i:['WordPress','Elementor','Webflow','Shopify','BigCommerce']},
+  {h:'CMS and e-commerce', c:'#5cf2a6', i:['WordPress','Elementor','Webflow','Shopify','BigCommerce']},
   {h:'Tools', c:'#ff9ec4', i:['Figma','Git','Chrome DevTools','VS Code','Claude AI']},
-  {h:'Also good at', c:'#ffffff', i:['SEO','Form validation','Light/Dark mode theming']}
+  {h:'Other', c:'#ffffff', i:['Search engine optimization (SEO)','Form validation','Light/Dark mode theming']}
 ];
 
 export const jobs = [
@@ -88,7 +96,13 @@ export const code = [['k','const '],['p','ramya'],['',' = {\n  role: '],['s','"F
 
 export const contact = {
   email: 'ramya.techinfo2617@gmail.com',
-  phone: '+91 90473 02245',
+  phone: '+91 9047302245',
   tel: '+919047302245',
   city: 'Chennai, Tamil Nadu, India',
 };
+
+export const summary = 'Frontend Developer with 4 years of experience building responsive web applications, business websites and e-commerce platforms using React.js, Angular, JavaScript (ES6+), HTML5, CSS3 and Tailwind CSS. Skilled in WordPress, Elementor, Webflow and Shopify development, cross-browser compatibility and SEO best practices. Promoted from Associate Developer to Senior Software Engineer at the same company.';
+
+export const education = { degree: 'Bachelor of Engineering', school: 'Sona College of Technology, Salem', when: 'August 2018 – June 2022', cgpa: '8.3 / 10.00' };
+
+export const company = 'Vinsinfo Pvt Ltd, Chennai';

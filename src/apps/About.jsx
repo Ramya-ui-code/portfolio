@@ -1,5 +1,5 @@
 import CodeCard from '../components/CodeCard.jsx';
-import { stats } from '../data/content.js';
+import { stats, summary } from '../data/content.js';
 import { motion } from '../motion.js';
 
 const COLORS = ['var(--coral)', 'var(--pink)', 'var(--sun)', 'var(--lilac)'];
@@ -16,14 +16,11 @@ export default function About({ os }) {
             <p className="ab-role">Senior Software Engineer · Frontend Developer · Chennai</p>
           </div>
         </div>
-        <p className="ab-lede">
-          I'm a frontend developer who turns designs into interfaces people enjoy using. Over four years at one company
-          I grew from Associate Developer to Senior Software Engineer, shipping web apps, brand websites and online
-          stores — and today I build with AI as a daily teammate.
-        </p>
+        <p className="ab-lede">{summary}</p>
         <div className="ab-cta">
           <button className="btn solid" onClick={() => os.open('work')} data-cursor="Look">See my work</button>
-          <button className="btn ghost" onClick={() => os.open('contact')} data-cursor="Write">Get in touch</button>
+          <button className="btn ghost" onClick={() => os.open('resume')}>View resume</button>
+          <button className="btn ghost" onClick={() => os.open('contact')}>Get in touch</button>
         </div>
       </div>
 
