@@ -19,8 +19,8 @@ export default function Tour({ onClose, mobile }) {
   useLayoutEffect(() => {
     const el = s.at && document.querySelector(s.at);
     el?.classList.add('tour-hl');
-    if (motion) gsap.from('.tour', { y: 20, autoAlpha: 0, duration: 0.4, ease: 'power3.out' });
-    return () => el?.classList.remove('tour-hl');
+    const tw = motion && gsap.fromTo('.tour', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power3.out' });
+    return () => { el?.classList.remove('tour-hl'); if (tw) { tw.kill(); gsap.set('.tour', { y: 0, autoAlpha: 1 }); } };
   }, [s]);
 
   useEffect(() => {

@@ -13,10 +13,28 @@ export default function Window({ app, win, os, mobile, focused }) {
   const saved = useRef({ x: 0, y: 0 });
   const { C } = app;
 
-  // open
+  /*
+   * One animation driven by the window's state (open / minimised / closing).
+   * Each change kills the previous tween, so reopening a closing window cancels
+   * its removal, and React's dev double-effects can't leave a window invisible.
+   */
+  const tween = useRef(null);
+  const shown = useRef(false);
+  const phase = win.closing ? 'closing' : win.min ? 'min' : 'open';
   useLayoutEffect(() => {
-    if (motion) gsap.from(inner.current, { scale: 0.88, y: 24, autoAlpha: 0, duration: 0.45, ease: 'back.out(1.6)' });
-  }, []);
+    const el = inner.current, d = motion ? 1 : 0;
+    tween.current?.kill();
+    if (phase === 'open') {
+      const from = shown.current ? {} : { scale: 0.88, y: 24, autoAlpha: 0 };
+      tween.current = gsap.fromTo(el, from, { scale: 1, y: 0, autoAlpha: 1, duration: 0.45 * d, ease: 'back.out(1.6)' });
+      shown.current = true;
+    } else if (phase === 'min') {
+      tween.current = gsap.to(el, { autoAlpha: 0, scale: 0.6, y: 60, duration: 0.32 * d, ease: 'power3.in' });
+    } else {
+      tween.current = gsap.to(el, { autoAlpha: 0, scale: 0.92, y: 16, duration: 0.22 * d, ease: 'power2.in', onComplete: () => os.remove(win.id) });
+    }
+    return () => { if (phase !== 'closing') tween.current?.kill(); };
+  }, [phase, os, win.id]);
 
   // dragging (desktop only, not while maximised)
   useLayoutEffect(() => {
@@ -48,17 +66,6 @@ export default function Window({ app, win, os, mobile, focused }) {
     }
   }, [win.max, mobile]);
 
-  // minimise / restore
-  useLayoutEffect(() => {
-    if (win.min) gsap.to(inner.current, { autoAlpha: 0, scale: 0.6, y: 60, duration: motion ? 0.32 : 0, ease: 'power3.in' });
-    else gsap.to(inner.current, { autoAlpha: 1, scale: 1, y: 0, duration: motion ? 0.4 : 0, ease: 'back.out(1.4)' });
-  }, [win.min]);
-
-  // close
-  useLayoutEffect(() => {
-    if (!win.closing) return;
-    gsap.to(inner.current, { autoAlpha: 0, scale: 0.92, y: 16, duration: motion ? 0.22 : 0, ease: 'power2.in', onComplete: () => os.remove(win.id) });
-  }, [win.closing, os, win.id]);
 
   const style = mobile ? { zIndex: win.z } : { zIndex: win.z, left: win.x, top: win.y, width: win.w, height: win.h };
   const cls = `win${win.max ? ' max' : ''}${mobile ? ' sheet' : ''}${focused ? ' focused' : ''}${win.min ? ' is-min' : ''}`;

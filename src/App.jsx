@@ -85,7 +85,8 @@ export default function App() {
   useEffect(() => {
     const k = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (booted) setPalette((p) => !p); }
-      else if (e.key === 'Escape' && !palette && !tour) {
+      // Esc closes the front window, but never while someone is typing in a field
+      else if (e.key === 'Escape' && !palette && !tour && !e.target.closest?.('input, textarea')) {
         setWins((ws) => {
           const top = ws.filter((w) => !w.min && !w.closing).sort((a, b) => b.z - a.z)[0];
           return top ? ws.map((w) => (w.id === top.id ? { ...w, closing: true } : w)) : ws;
@@ -95,6 +96,22 @@ export default function App() {
     addEventListener('keydown', k);
     return () => removeEventListener('keydown', k);
   }, [booted, palette, tour]);
+
+  // keep windows on screen when the browser is resized or a tablet rotates
+  useEffect(() => {
+    let id;
+    const fit = () => {
+      clearTimeout(id);
+      id = setTimeout(() => setWins((ws) => ws.map((w) => {
+        const W = innerWidth, H = innerHeight - 44;
+        const nw = Math.min(byId[w.id].w, W - 120);
+        const nh = Math.min(byId[w.id].h, H - 24);
+        return { ...w, w: nw, h: nh, x: Math.min(Math.max(96, w.x), Math.max(96, W - nw - 16)), y: Math.min(Math.max(8, w.y), Math.max(8, H - nh - 8)) };
+      })), 150);
+    };
+    addEventListener('resize', fit);
+    return () => { clearTimeout(id); removeEventListener('resize', fit); };
+  }, []);
 
   // glass cards get a light that follows the pointer
   useEffect(() => {

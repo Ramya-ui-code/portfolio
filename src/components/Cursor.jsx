@@ -33,7 +33,7 @@ export default function Cursor() {
       const tagged = t.closest('[data-cursor]');
       if (tagged) { label.textContent = tagged.dataset.cursor; mode('big'); dotScale(0); return; }
       if (t.closest('a, button')) { label.textContent = ''; mode('big'); dotScale(0); return; }
-      if (t.closest('.big-say, .job ul, .lede')) { mode('text'); return; }
+      if (t.closest('.ab-lede, .tl-item ul, .d-text, .w-note p')) { mode('text'); return; }
       mode('');
     };
     const down = (e) => {
