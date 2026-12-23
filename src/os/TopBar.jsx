@@ -17,7 +17,7 @@ export default function TopBar({ os }) {
     <header className="topbar">
       <div className="tb-left">
         <span className="tb-logo" aria-hidden="true"><i /><i /><i /><i /></span>
-        <b>Ramya<span className="grad">OS</span></b>
+        <b>Ramya <span className="grad">Rajendran</span></b>
       </div>
       <div className="tb-right">
         <span className="tb-status"><span className="pulse" />Open to work</span>

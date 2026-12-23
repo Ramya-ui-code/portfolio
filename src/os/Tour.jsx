@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { gsap, motion } from '../motion.js';
 
 const STEPS = [
-  { t: 'Welcome to RamyaOS', d: "This is my portfolio, built as a little operating system. Here's a 20-second tour." },
+  { t: 'Welcome to my portfolio', d: "Every part of my work opens as a window, just like a desktop. Here's a 20-second tour." },
   { t: 'Apps live here', d: 'Every part of my portfolio is an app on this rail — About, Journey, Work, Skills, Resume, Terminal and Contact.', at: '.rail' },
   { t: 'Windows move', d: 'Drag a window by its title bar. Double-click the bar to maximise; the coloured dots close, minimise or maximise.', at: '.win.focused .bar' },
   { t: 'Search anything', d: 'Press Ctrl K (or ⌘ K) to jump to any app, copy my email, or tidy the desktop.', at: '.tb-search' },

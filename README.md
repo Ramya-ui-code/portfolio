@@ -1,4 +1,4 @@
-# RamyaOS — portfolio of Ramya Rajendran
+# Portfolio of Ramya Rajendran
 
 An interactive, desktop-style portfolio: boot screen, draggable windows, a launcher rail,
 desktop widgets, a Ctrl/⌘ K command palette, a working terminal and a phone home screen.

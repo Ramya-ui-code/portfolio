@@ -26,7 +26,7 @@ export default function KolamField() {
       ctx.clearRect(0, 0, w, h);
       mouse.x += (mouse.tx - mouse.x) * 0.18;
       mouse.y += (mouse.ty - mouse.y) * 0.18;
-      const R = w < 600 ? 110 : 160;
+      const R = w < 600 ? 80 : 110;
       // dot field
       for (const d of dots) {
         if (!reduce) {

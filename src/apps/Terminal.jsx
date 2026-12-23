@@ -17,7 +17,7 @@ const HELP = [
 /* A small working shell: commands print facts from the same data the other apps use. */
 export default function Terminal({ os }) {
   const [lines, setLines] = useState([
-    ['sys', 'RamyaOS terminal — type "help" and press Enter.'],
+    ['sys', 'ramya@portfolio — type "help" and press Enter.'],
   ]);
   const [val, setVal] = useState('');
   const [hist, setHist] = useState([]);

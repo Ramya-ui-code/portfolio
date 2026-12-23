@@ -44,8 +44,8 @@ export default function Boot({ onDone }) {
         <path d="M60 0 C60 33 45 45 15 45 C-15 45 -15 15 0 15 C15 15 15 -15 0 -15 C-15 -15 -15 -45 15 -45 C45 -45 60 -33 60 0 Z" />
         {dots.map(([x, y]) => <circle key={`${x},${y}`} cx={x} cy={y} r="3.6" />)}
       </svg>
-      <h1 className="boot-name">Ramya<span className="grad">OS</span></h1>
-      <p className="boot-sub">The portfolio of Ramya Rajendran, Frontend Developer</p>
+      <h1 className="boot-name">Ramya <span className="grad">Rajendran</span></h1>
+      <p className="boot-sub">Senior Software Engineer · Frontend Developer</p>
       <div className="boot-bar" aria-hidden="true"><i /></div>
       <button ref={btn} className={`btn solid boot-go${ready ? ' on' : ''}`} onClick={enter} data-cursor="Enter">
         Click to enter
